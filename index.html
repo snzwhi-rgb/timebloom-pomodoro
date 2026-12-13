@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#C95A42" id="meta-theme-color" />
+  <meta name="description" content="蒔光番茄 — 結合彈性番茄鐘、輕量待辦、離線白噪音與隨機盲盒植物養成的溫暖植癒系專注工具。" />
+  <title>蒔光番茄 — 溫暖植癒系番茄鐘</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" id="dynamic-favicon" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="#focus" class="brand" id="brand-home" aria-label="蒔光番茄首頁">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="32" height="32">
+              <circle cx="20" cy="23" r="13" fill="var(--tomato)" />
+              <ellipse cx="15" cy="19" rx="3.4" ry="2" transform="rotate(-24 15 19)" fill="#fff" opacity="0.28" />
+              <path d="M20 11 C19.5 7 21 4.5 24 3.5" fill="none" stroke="var(--sage-dark)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M20 11.5 C16 8 11 8.5 9 11 C12.5 12.5 16.5 13 20 11.5 Z" fill="var(--sage)" />
+              <path d="M20 11.5 C24 8 29 8.5 31 11 C27.5 12.5 23.5 13 20 11.5 Z" fill="var(--sage)" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">蒔光番茄</span>
+            <span class="brand-sub">種下專注，靜候花開</span>
+          </div>
+        </a>
+
+        <nav class="desktop-nav" aria-label="主要導覽">
+          <button type="button" class="nav-tab is-active" data-view="focus">
+            <span class="nav-icon" aria-hidden="true">🍅</span>
+            <span>專注溫室</span>
+          </button>
+          <button type="button" class="nav-tab" data-view="garden">
+            <span class="nav-icon" aria-hidden="true">🪴</span>
+            <span>我的花園</span>
+            <span class="nav-badge" id="nav-garden-count">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-view="stats">
+            <span class="nav-icon" aria-hidden="true">📊</span>
+            <span>專注統計</span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="btn-install-pwa" title="安裝到桌面" hidden aria-label="安裝應用程式">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+              <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-theme-toggle" title="切換深淺模式 (D)" aria-label="切換深淺模式">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-open-settings" title="設定" aria-label="開啟設定">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <!-- VIEW 1: FOCUS GREENHOUSE -->
+      <section class="view-section is-active" id="view-focus" aria-label="專注溫室">
+        <div class="focus-grid">
+          <!-- Timer + Plant Hero Card -->
+          <div class="card timer-card" id="timer-card" data-mode="focus">
+            <div class="mode-switcher" role="tablist" aria-label="計時階段">
+              <button type="button" class="mode-pill is-active" role="tab" data-mode="focus" aria-selected="true">專注</button>
+              <button type="button" class="mode-pill" role="tab" data-mode="shortBreak" aria-selected="false">短休息</button>
+              <button type="button" class="mode-pill" role="tab" data-mode="longBreak" aria-selected="false">長休息</button>
+            </div>
+
+            <div class="cycle-row">
+              <div class="cycle-dots" id="cycle-dots" aria-label="番茄循環進度"></div>
+              <span class="cycle-label" id="cycle-label">第 1 輪 · 4 輪後長休息</span>
+            </div>
+
+            <!-- Active Task Pill -->
+            <div class="active-task-banner" id="active-task-banner">
+              <span class="active-task-dot" aria-hidden="true"></span>
+              <span class="active-task-text" id="active-task-text">尚未鎖定任務 — 點選右側待辦清單即可專注於該任務</span>
+              <button type="button" class="active-task-clear" id="btn-clear-active-task" title="取消鎖定" hidden aria-label="取消鎖定任務">×</button>
+            </div>
+
+            <!-- Circular Progress + Living Plant Stage -->
+            <div class="timer-stage">
+              <svg class="progress-ring" viewBox="0 0 320 320" aria-hidden="true">
+                <circle class="progress-ring-bg" cx="160" cy="160" r="146" />
+                <circle class="progress-ring-fill" id="progress-ring-fill" cx="160" cy="160" r="146" />
+              </svg>
+
+              <div class="timer-inner">
+                <div class="plant-viewport" id="plant-viewport" aria-live="polite"></div>
+                <div class="timer-readout" id="timer-display" aria-label="剩餘時間">25:00</div>
+                <div class="stage-whisper" id="stage-whisper">點下開始，種下一顆神秘盲盒種子</div>
+              </div>
+            </div>
+
+            <!-- Primary Controls -->
+            <div class="timer-controls">
+              <button type="button" class="ctrl-secondary" id="btn-reset" title="重設 (R)" aria-label="重設目前計時">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span>重設</span>
+              </button>
+
+              <button type="button" class="ctrl-primary" id="btn-start-pause">
+                <span class="ctrl-primary-icon" id="start-pause-icon" aria-hidden="true">▶</span>
+                <span id="start-pause-label">開始種植</span>
+              </button>
+
+              <button type="button" class="ctrl-secondary" id="btn-skip" title="跳過此階段" aria-label="跳過此階段">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 4 15 12 5 20 5 4" />
+                  <line x1="19" y1="5" x2="19" y2="19" />
+                </svg>
+                <span>跳過</span>
+              </button>
+            </div>
+
+            <div class="early-finish-row" id="early-finish-row" hidden>
+              <button type="button" class="link-btn" id="btn-finish-early">
+                提早結束並記錄已專注時間（完整專注才可收成盲盒植物）
+              </button>
+            </div>
+
+            <!-- Ambient White Noise Bar -->
+            <div class="ambient-bar">
+              <div class="ambient-header">
+                <span class="ambient-title">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                  </svg>
+                  專注環境音
+                </span>
+                <span class="ambient-status" id="ambient-status">已靜音</span>
+              </div>
+              <div class="ambient-chips" role="radiogroup" aria-label="選擇背景白噪音">
+                <button type="button" class="chip is-active" data-ambient="none">關閉</button>
+                <button type="button" class="chip" data-ambient="rain">🌧 窗邊細雨</button>
+                <button type="button" class="chip" data-ambient="cafe">☕ 咖啡館</button>
+                <button type="button" class="chip" data-ambient="forest">🍃 森林微風</button>
+                <button type="button" class="chip" data-ambient="clock">🕰 柔和滴答</button>
+              </div>
+              <div class="ambient-volume-row" id="ambient-volume-row" hidden>
+                <label for="ambient-volume" class="sr-only">環境音音量</label>
+                <span class="vol-label">音量</span>
+                <input type="range" id="ambient-volume" min="0" max="100" value="35" />
+                <button type="button" class="chip-mini" id="btn-ambient-preview">試聽</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lightweight Task List Card -->
+          <div class="card tasks-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">今日待辦清單</h2>
+                <p class="card-subtitle" id="tasks-summary">點選任一任務鎖定為專注目標</p>
+              </div>
+              <button type="button" class="text-btn" id="btn-clear-completed" hidden>清除已完成</button>
+            </div>
+
+            <!-- Add Task Form -->
+            <form class="task-form" id="task-form">
+              <div class="task-input-wrap">
+                <input
+                  type="text"
+                  id="task-title-input"
+                  class="text-input"
+                  placeholder="寫下想完成的事，例如：整理專案筆記..."
+                  maxlength="80"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="task-form-bottom">
+                <div class="est-picker">
+                  <span class="est-label">預估番茄</span>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" id="est-minus" aria-label="減少預估番茄">−</button>
+                    <span class="step-val" id="est-value">1</span>
+                    <button type="button" class="step-btn" id="est-plus" aria-label="增加預估番茄">+</button>
+                  </div>
+                </div>
+                <button type="submit" class="btn-sage">＋ 加入待辦</button>
+              </div>
+            </form>
+
+            <!-- Task List Container -->
+            <ul class="task-list" id="task-list" aria-label="待辦任務列表"></ul>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="tasks-empty">
+              <div class="empty-icon" aria-hidden="true">🌱</div>
+              <p class="empty-title">清單還空空的</p>
+              <p class="empty-desc">新增待辦並設定預估番茄數，或直接按下「開始種植」進入專注。</p>
+            </div>
+
+            <!-- Quick Today Mini-Summary -->
+            <div class="today-strip">
+              <div class="today-strip-item">
+                <span class="strip-label">今日收成</span>
+                <strong class="strip-value" id="strip-today-pomos">0 顆</strong>
+              </div>
+              <div class="strip-divider" aria-hidden="true"></div>
+              <div class="today-strip-item">
+                <span class="strip-label">專注時間</span>
+                <strong class="strip-value" id="strip-today-mins">0 分鐘</strong>
+              </div>
+              <div class="strip-divider" aria-hidden="true"></div>
+              <div class="today-strip-item">
+                <span class="strip-label">連續天數</span>
+                <strong class="strip-value" id="strip-streak">0 天</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MY GARDEN & ENCYCLOPEDIA -->
+      <section class="view-section" id="view-garden" aria-label="我的花園與植物圖鑑">
+        <div class="section-banner card">
+          <div class="banner-info">
+            <h1 class="section-title">溫室花園與植物圖鑑</h1>
+            <p class="section-subtitle" id="garden-summary-text">每完成一顆完整番茄，就能收成一株隨機盲盒植物。</p>
+          </div>
+          <div class="segmented-tabs" role="tablist" aria-label="花園子分頁">
+            <button type="button" class="seg-tab is-active" data-garden-tab="shelf">🪴 溫室花架</button>
+            <button type="button" class="seg-tab" data-garden-tab="dex">📖 植物圖鑑 (<span id="dex-progress">0/12</span>)</button>
+          </div>
+        </div>
+
+        <!-- Subview A: Potted Garden Shelf -->
+        <div class="garden-subview is-active" id="garden-subview-shelf">
+          <div class="shelf-toolbar">
+            <div class="filter-pills">
+              <button type="button" class="chip is-active" data-garden-filter="today">今日收成</button>
+              <button type="button" class="chip" data-garden-filter="all">全部花園</button>
+            </div>
+            <span class="shelf-hint">點擊盆栽可查看當時的專注記憶</span>
+          </div>
+
+          <div class="garden-shelves" id="garden-shelves"></div>
+
+          <div class="card empty-state empty-large" id="garden-empty" hidden>
+            <div class="empty-icon" aria-hidden="true">🪴</div>
+            <p class="empty-title" id="garden-empty-title">今天還沒種出新植物</p>
+            <p class="empty-desc">回到「專注溫室」完成一輪完整番茄，看看盲盒種子會開出什麼驚喜吧！</p>
+            <button type="button" class="btn-sage" id="btn-go-focus-from-garden">前往專注種植</button>
+          </div>
+        </div>
+
+        <!-- Subview B: Botanical Encyclopedia -->
+        <div class="garden-subview" id="garden-subview-dex">
+          <div class="dex-legend">
+            <span class="rarity-pill rarity-common">常見 · 6 種</span>
+            <span class="rarity-pill rarity-rare">稀有 · 4 種</span>
+            <span class="rarity-pill rarity-legendary">夢幻 · 2 種</span>
+          </div>
+          <div class="dex-grid" id="dex-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ANALYTICS & HISTORY -->
+      <section class="view-section" id="view-stats" aria-label="專注統計">
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <span class="kpi-label">今日番茄</span>
+            <strong class="kpi-value" id="stat-today-pomos">0</strong>
+            <span class="kpi-sub">顆完整專注</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">今日專注</span>
+            <strong class="kpi-value" id="stat-today-mins">0</strong>
+            <span class="kpi-sub">分鐘</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">連續專注</span>
+            <strong class="kpi-value" id="stat-streak">0</strong>
+            <span class="kpi-sub">天（最佳 <span id="stat-best-streak">0</span> 天）</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">累計收成</span>
+            <strong class="kpi-value" id="stat-total-pomos">0</strong>
+            <span class="kpi-sub">共 <span id="stat-total-hours">0</span> 小時</span>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">專注趨勢</h2>
+              <p class="card-subtitle" id="chart-subtitle">最近 7 天每日專注分鐘數</p>
+            </div>
+            <div class="filter-pills">
+              <button type="button" class="chip is-active" data-chart-range="7">近 7 天</button>
+              <button type="button" class="chip" data-chart-range="30">近 30 天</button>
+            </div>
+          </div>
+          <div class="chart-container" id="trend-chart"></div>
+        </div>
+
+        <div class="card history-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">近期專注紀錄</h2>
+              <p class="card-subtitle">每一次專注留下的足跡</p>
+            </div>
+          </div>
+          <ul class="history-list" id="history-list"></ul>
+          <div class="empty-state" id="history-empty" hidden>
+            <div class="empty-icon" aria-hidden="true">📔</div>
+            <p class="empty-title">還沒有專注紀錄</p>
+            <p class="empty-desc">完成第一輪專注後，這裡會自動記下你的時間、任務與收成植物。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="行動版導覽">
+      <button type="button" class="mobile-tab is-active" data-view="focus">
+        <span class="mobile-tab-icon" aria-hidden="true">🍅</span>
+        <span>專注</span>
+      </button>
+      <button type="button" class="mobile-tab" data-view="garden">
+        <span class="mobile-tab-icon" aria-hidden="true">🪴</span>
+        <span>花園</span>
+      </button>
+      <button type="button" class="mobile-tab" data-view="stats">
+        <span class="mobile-tab-icon" aria-hidden="true">📊</span>
+        <span>統計</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div class="modal-backdrop" id="modal-settings" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-panel modal-settings-panel">
+      <div class="modal-header">
+        <h2 id="settings-title">溫室設定</h2>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modal-settings" aria-label="關閉設定">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <h3 class="setting-group-title">⏱ 計時長度（分鐘）</h3>
+          <div class="setting-grid-2">
+            <label class="field">
+              <span>專注時間</span>
+              <input type="number" id="set-focus-mins" min="1" max="120" value="25" />
+            </label>
+            <label class="field">
+              <span>短休息</span>
+              <input type="number" id="set-short-mins" min="1" max="30" value="5" />
+            </label>
+            <label class="field">
+              <span>長休息</span>
+              <input type="number" id="set-long-mins" min="1" max="60" value="15" />
+            </label>
+            <label class="field">
+              <span>長休息間隔（輪）</span>
+              <input type="number" id="set-long-interval" min="2" max="8" value="4" />
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3 class="setting-group-title">🔁 自動切換</h3>
+          <label class="toggle-row">
+            <div>
+              <strong>專注結束後自動開始休息</strong>
+              <small>完成專注並收成植物後，自動進入休息倒數</small>
+            </div>
+            <input type="checkbox" class="switch" id="set-auto-break" />
+          </label>
+          <label class="toggle-row">
+            <div>
+              <strong>休息結束後自動開始下一輪專注</strong>
+              <small>休息結束立即種下新的盲盒種子</small>
+            </div>
+            <input type="checkbox" class="switch" id="set-auto-focus" />
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <h3 class="setting-group-title">🔔 提示鈴聲與通知</h3>
+          <div class="chime-row">
+            <label class="field" style="flex:1">
+              <span>結束提示音</span>
+              <select id="set-chime-id">
+                <option value="warm-bell">溫潤風鈴</option>
+                <option value="marimba">木質馬林巴</option>
+                <option value="singing-bowl">靜心頌缽</option>
+                <option value="soft-chime">清脆水滴</option>
+                <option value="mute">靜音</option>
+              </select>
+            </label>
+            <button type="button" class="btn-outline" id="btn-test-chime">試聽</button>
+          </div>
+          <label class="field">
+            <span>提示音量（<span id="set-chime-vol-label">70%</span>）</span>
+            <input type="range" id="set-chime-vol" min="0" max="100" value="70" />
+          </label>
+          <div class="toggle-row">
+            <div>
+              <strong>瀏覽器桌面通知</strong>
+              <small id="notif-permission-hint">階段結束時跳出系統通知提醒</small>
+            </div>
+            <button type="button" class="btn-outline" id="btn-enable-notif">開啟通知</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3 class="setting-group-title">💾 資料儲存與備份</h3>
+          <p class="storage-note">目前使用本機儲存（免登入離線可用），資料層已預留抽象介面方便日後擴充雲端同步。</p>
+          <div class="backup-actions">
+            <button type="button" class="btn-outline" id="btn-export-data">匯出 JSON 備份</button>
+            <label class="btn-outline file-upload-btn">
+              匯入 JSON 還原
+              <input type="file" id="input-import-data" accept="application/json,.json" hidden />
+            </label>
+            <button type="button" class="btn-danger-ghost" id="btn-reset-all-data">重設所有資料</button>
+          </div>
+        </div>
+
+        <div class="setting-group shortcuts-box">
+          <h3 class="setting-group-title">⌨️ 鍵盤快捷鍵</h3>
+          <div class="shortcut-list">
+            <span><kbd>Space</kbd> 開始／暫停</span>
+            <span><kbd>R</kbd> 重設目前計時</span>
+            <span><kbd>D</kbd> 切換淺色／深色模式</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-sage" data-close-modal="modal-settings">完成設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: HARVEST CELEBRATION -->
+  <div class="modal-backdrop" id="modal-harvest" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="harvest-title">
+    <div class="modal-panel modal-harvest-panel">
+      <div class="harvest-glow" aria-hidden="true"></div>
+      <span class="new-badge" id="harvest-new-badge" hidden>✨ 新發現品種！</span>
+      <div class="harvest-plant-box" id="harvest-plant-svg"></div>
+      <span class="rarity-pill" id="harvest-rarity">常見</span>
+      <h2 class="harvest-title" id="harvest-title">收成紅玉小番茄！</h2>
+      <p class="harvest-story" id="harvest-story"></p>
+      <p class="harvest-meta" id="harvest-meta"></p>
+      <div class="harvest-actions">
+        <button type="button" class="ctrl-primary" id="btn-harvest-continue">收進花園，開始休息</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PLANT DETAIL -->
+  <div class="modal-backdrop" id="modal-plant-detail" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detail-plant-name">
+    <div class="modal-panel modal-detail-panel">
+      <button type="button" class="icon-btn modal-close detail-close" data-close-modal="modal-plant-detail" aria-label="關閉">✕</button>
+      <div class="detail-plant-svg" id="detail-plant-svg"></div>
+      <span class="rarity-pill" id="detail-plant-rarity">常見</span>
+      <h3 class="detail-plant-name" id="detail-plant-name"></h3>
+      <p class="detail-plant-story" id="detail-plant-story"></p>
+      <div class="detail-meta-box" id="detail-meta-box"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Classic defer scripts so double-clicking index.html works seamlessly without CORS issues -->
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/plants.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/timer.js"></script>
+  <script defer src="./js/charts.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>

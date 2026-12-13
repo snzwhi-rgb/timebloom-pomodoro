@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF5EC"/>
+      <stop offset="100%" stop-color="#EDE3D2"/>
+    </linearGradient>
+    <linearGradient id="tomato" x1="25%" y1="15%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#E47A5E"/>
+      <stop offset="55%" stop-color="#C95A42"/>
+      <stop offset="100%" stop-color="#A8432E"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7FA68A"/>
+      <stop offset="100%" stop-color="#4A6B54"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <ellipse cx="256" cy="408" rx="126" ry="24" fill="#D5C8B4" opacity="0.55"/>
+  <path d="M256 172 C178 172 118 228 118 302 C118 372 174 414 256 414 C338 414 394 372 394 302 C394 228 334 172 256 172 Z" fill="url(#tomato)"/>
+  <ellipse cx="196" cy="248" rx="34" ry="20" transform="rotate(-26 196 248)" fill="#FFFFFF" opacity="0.22"/>
+  <circle cx="166" cy="284" r="10" fill="#FFFFFF" opacity="0.18"/>
+  <path d="M256 184 C252 142 266 112 292 96" fill="none" stroke="#4A6B54" stroke-width="14" stroke-linecap="round"/>
+  <path d="M256 184 C216 146 168 150 144 174 C178 190 218 194 256 184 Z" fill="url(#leaf)"/>
+  <path d="M256 184 C296 146 344 150 368 174 C334 190 294 194 256 184 Z" fill="url(#leaf)"/>
+  <path d="M256 182 C230 130 202 116 176 118 C192 152 222 174 256 182 Z" fill="#6A9175"/>
+  <path d="M256 182 C282 134 316 120 340 124 C322 156 290 176 256 182 Z" fill="#6A9175"/>
+</svg>
